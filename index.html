@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>RERA projects map — Karnataka</title>
+  <meta name="description" content="An independent, free map of registered projects in Karnataka. Our aim is to bring more visitors to the official Karnataka RERA website (rera.karnataka.gov.in): every pin links there. Not an official or affiliated site.">
+  <meta property="og:title" content="RERA projects map — Karnataka">
+  <meta property="og:description" content="Independent map that aims to bring more visitors to the official Karnataka RERA website. Not affiliated with it.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://addvectorindia.github.io/ReraKar/">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css?v=6bf5ea67">
+</head>
+<body>
+  <main>
+    <div id="map" aria-label="Map of projects"></div>
+    <header>
+      <h1 class="glass"><b>RERA</b> Karnataka map</h1>
+      <form id="search" class="glass" role="search">
+        <input id="q" type="search" placeholder="Area, town or PIN code" aria-label="Location" autocomplete="off">
+        <button type="submit">Search</button>
+        <button type="button" id="here" class="ghost">Use my location</button>
+      </form>
+      <div id="info" class="glass">
+        <p id="count" aria-live="polite"></p>
+        <p id="status" role="status">Loading…</p>
+      </div>
+    </header>
+    <aside id="subscribe">
+      <button type="button" id="open" class="glass" aria-expanded="false">Subscribe for updates</button>
+      <form id="sub" class="glass" hidden>
+        <button type="button" id="close" class="ghost" aria-label="Close">&times;</button>
+        <input id="email" type="email" required placeholder="Your email" aria-label="Email">
+        <input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label><input type="checkbox" id="consent" required> Email me project updates. I can unsubscribe at any time.</label>
+        <button type="submit">Subscribe</button>
+        <p id="subStatus" role="status"></p>
+      </form>
+    </aside>
+  </main>
+  <footer>
+    <p>
+    Independent summary of public information from <a href="https://rera.karnataka.gov.in" rel="noreferrer">Karnataka RERA</a>; not an official site. Locations are as filed by promoters and may be wrong. <span id="asof"></span>
+   
+    </p>
+    <a id="powered" href="https://www.addvector.com" target="_blank" rel="noopener">Powered by ADDVector</a>
+  </footer>
+  <script src="config.js?v=c67d7dd5"></script>
+  <script src="vendor/leaflet.js"></script>
+  <script src="app.js?v=a252d3d2"></script>
+</body>
+</html>
