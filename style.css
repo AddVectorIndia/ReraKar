@@ -1,0 +1,81 @@
+/* RERA Karnataka map. Light see-through panels over the map, the same in light and dark system settings (the map itself is
+   light). Text colours are checked for WCAG AA contrast over BOTH a black and a white backdrop (scripts/e2e_static.py). */
+:root {
+  color-scheme: light;
+  --bg: #f6f8fb; --ink: #111316; --muted: #31363c; --line: rgba(255, 255, 255, .75); --field: rgba(255, 255, 255, .72); --edge: #5f6773;
+  --brand: #0b57d0; --brand-hover: #0842a0; --on-brand: #ffffff; --link: #083b8e; --focus: #0b57d0;
+  --glass: rgba(255, 255, 255, .74); --shadow: 0 1px 2px rgba(15, 23, 42, .16), 0 8px 24px rgba(15, 23, 42, .16);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+a { color: var(--link); text-underline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* controls */
+form { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+input, button { font: inherit; min-height: 44px; padding: 0 14px; border-radius: 12px; }
+input { background: var(--field); color: var(--ink); border: 1px solid var(--edge); }
+input::placeholder { color: var(--muted); opacity: 1; }
+button { background: var(--brand); color: var(--on-brand); border: 1.5px solid var(--brand); font-weight: 600; cursor: pointer; transition: background-color .15s, transform .15s; }
+button:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
+button:active { transform: scale(.98); }
+button.ghost { background: var(--field); color: var(--link); }
+button.ghost:hover { background: #fff; border-color: var(--brand-hover); }
+
+/* the map fills the screen; everything else floats on it */
+main { position: relative; flex: 1; min-height: 240px; }
+#map { position: absolute; inset: 0; }
+.glass { background: var(--glass); backdrop-filter: blur(12px) saturate(1.4); -webkit-backdrop-filter: blur(12px) saturate(1.4); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+
+/* title top left, search in the middle, counts top right */
+header { position: absolute; top: 12px; left: 12px; right: 12px; z-index: 1000; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: start; pointer-events: none; }
+header > * { pointer-events: auto; }
+h1 { justify-self: start; margin: 0; padding: 12px 16px; font-size: 1.05rem; line-height: 1.2; letter-spacing: -.01em; white-space: nowrap; }
+h1 b { color: var(--link); letter-spacing: .02em; }
+#search { flex-wrap: nowrap; padding: 6px; }
+#q { width: min(320px, 30vw); min-width: 0; }
+#info { justify-self: end; max-width: 320px; padding: 8px 14px; text-align: right; }
+#count { margin: 0; font-weight: 700; font-size: .95rem; font-variant-numeric: tabular-nums; }
+#status { margin: 2px 0 0; font-size: .8rem; color: var(--muted); }
+
+/* subscribe: a see-through button that turns into the form */
+#subscribe { position: absolute; right: 12px; bottom: 28px; z-index: 1000; display: flex; flex-direction: column; align-items: flex-end; max-width: calc(100% - 24px); }
+button.glass { background: var(--glass); color: var(--link); border: 1.5px solid var(--brand); border-radius: 999px; padding: 0 20px; }
+button.glass:hover { background: var(--brand); color: var(--on-brand); }
+button.glass[aria-disabled="true"], button.glass[aria-disabled="true"]:hover { background: var(--glass); color: var(--muted); border-color: var(--edge); cursor: not-allowed; }
+#sub { flex-direction: column; align-items: stretch; width: 320px; max-width: 100%; padding: 14px; gap: 10px; }
+#sub label { display: flex; gap: 8px; align-items: flex-start; font-size: .85rem; color: var(--muted); }
+#sub label input { flex: none; width: 18px; height: 18px; min-height: 0; margin: 1px 0 0; padding: 0; accent-color: var(--brand); }
+#subStatus { margin: 0; font-size: .88rem; font-weight: 600; } #subStatus:empty { display: none; }
+#close { align-self: flex-end; width: 36px; min-height: 36px; padding: 0; margin: -6px -6px -8px 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); font-size: 1.5rem; line-height: 1; }
+#close:hover { background: rgba(15, 23, 42, .10); }
+#website { position: absolute; left: -9999px; }
+
+/* map furniture follows the same look */
+.leaflet-bar { border: 1px solid var(--line) !important; border-radius: 12px !important; overflow: hidden; box-shadow: var(--shadow); }
+.leaflet-bar a, .leaflet-bar a:hover { width: 36px !important; height: 36px !important; line-height: 36px !important; background: var(--glass); color: var(--ink); border-color: rgba(15, 23, 42, .14); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--ink); box-shadow: var(--shadow); }
+.leaflet-popup-content { margin: 12px 18px; font-weight: 600; }
+.leaflet-container .leaflet-popup-content a { color: var(--link); }
+.leaflet-container .leaflet-control-attribution { background: var(--glass); color: var(--muted); }
+.leaflet-container .leaflet-control-attribution a { color: var(--link); }
+
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; padding: 6px 14px; font-size: .75rem; color: var(--muted); border-top: 1px solid #d5dae1; }
+footer p { flex: 1 1 280px; margin: 0; text-align: center; }
+#powered { margin-left: auto; font-weight: 700; white-space: nowrap; text-decoration: none; }
+#powered:hover { text-decoration: underline; }
+
+/* before the data is published: only the title and the message */
+.pageonly #search, .pageonly #subscribe, .pageonly #count { display: none; }
+
+@media (max-width: 900px) {
+  header { top: 8px; left: 8px; right: 8px; gap: 8px; grid-template-columns: auto minmax(0, 1fr); }
+  h1 { font-size: .9rem; padding: 10px 12px; }
+  #info { grid-column: 2; grid-row: 1; padding: 6px 10px; } #count { font-size: .8rem; } #status { font-size: .72rem; }
+  #search { grid-column: 1 / -1; flex-wrap: wrap; } #q { flex: 1 1 100%; width: auto; } #search button { flex: 1; }
+  #subscribe { right: 8px; }
+  footer { font-size: .7rem; padding: 5px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { button { transition: none; } button:active { transform: none; } }
